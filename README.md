@@ -6,5 +6,22 @@ This archive has been crawled from https://upcarchive.playker.info/0/, another a
 
 Command used to crawl the site:
 ```shell
-wget -r -nH --no-parent https://upcarchive.playker.info/0/upokecenter/content/the-ultimate-pokemon-center-site-map.html
+rm -fr docs
+wget --recursive \
+   --no-clobber \
+   --page-requisites \
+   --html-extension \
+   --convert-links \
+   --restrict-file-names=windows \
+   --domains upcarchive.playker.info \
+   --no-parent \
+   --cut-dirs=2 \
+  https://upcarchive.playker.info/0/upokecenter/content/the-ultimate-pokemon-center-site-map.html
+mv upcarchive.playker.info/ docs/
+cat << EOF > docs/README.md
+# Ultimate Pokémon Center Archive
+
+Click [here](./content/main-page.html) to visit the site.
+EOF
 ```
+_Note: The archive does not contain the Pokedex data._
